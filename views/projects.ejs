@@ -1,0 +1,30 @@
+<%- include('partials/header') %>
+
+<section class="page-hero">
+  <div class="container">
+    <div class="page-issue">PROJECTS · 作品集</div>
+    <h1 class="page-title serif">在做的事</h1>
+    <p class="page-sub">代码、想法、还有一些半成品</p>
+  </div>
+</section>
+
+<section class="projects-page-section">
+  <div class="container">
+    <% if (projects.length === 0) { %>
+      <div class="empty-state">还没有项目展示。</div>
+    <% } else { %>
+      <div class="projects-grid">
+        <% projects.forEach(proj => { %>
+          <a href="<%= proj.link || '#' %>" class="project-card">
+            <div class="project-emoji"><%= proj.emoji %></div>
+            <h3 class="project-name"><%= proj.name %></h3>
+            <p class="project-desc"><%= proj.description %></p>
+            <div class="project-tech"><%= proj.tech_stack %></div>
+          </a>
+        <% }) %>
+      </div>
+    <% } %>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

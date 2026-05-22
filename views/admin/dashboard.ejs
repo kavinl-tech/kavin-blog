@@ -1,0 +1,57 @@
+<%- include('../partials/header') %>
+
+<section class="admin-wrap">
+  <div class="container">
+    <header class="admin-head">
+      <div>
+        <div class="admin-issue">CONTROL ROOM</div>
+        <h1 class="admin-title serif">编辑部</h1>
+      </div>
+      <div class="admin-actions">
+        <a href="/admin/posts/new" class="btn btn-primary">+ 新建文章</a>
+        <a href="/admin/messages" class="btn btn-ghost">留言管理</a>
+        <form action="/admin/logout" method="POST" style="display:inline">
+          <button type="submit" class="btn btn-ghost">退出</button>
+        </form>
+      </div>
+    </header>
+
+    <div class="stats-grid">
+      <div class="stat-card"><div class="stat-num"><%= stats.posts %></div><div class="stat-label">文章</div></div>
+      <div class="stat-card"><div class="stat-num"><%= stats.projects %></div><div class="stat-label">项目</div></div>
+      <div class="stat-card"><div class="stat-num"><%= stats.messages %></div><div class="stat-label">留言</div></div>
+      <div class="stat-card"><div class="stat-num"><%= stats.totalViews %></div><div class="stat-label">总阅读</div></div>
+    </div>
+
+    <h2 class="admin-section-title">所有文章</h2>
+    <div class="admin-table">
+      <div class="admin-row admin-row-head">
+        <span>标题</span>
+        <span>分类</span>
+        <span>阅读</span>
+        <span>更新时间</span>
+        <span>操作</span>
+      </div>
+      <% posts.forEach(p => { %>
+        <div class="admin-row">
+          <span class="admin-cell-title">
+            <span class="admin-emoji"><%= p.cover_emoji %></span>
+            <a href="/posts/<%= p.slug %>" target="_blank"><%= p.title %></a>
+          </span>
+          <span><%= p.category %></span>
+          <span><%= p.views %></span>
+          <span><%= new Date(p.updated_at).toLocaleDateString('zh-CN') %></span>
+          <span class="admin-cell-ops">
+            <a href="/admin/posts/<%= p.id %>/edit">编辑</a>
+            <form action="/admin/posts/<%= p.id %>?_method=DELETE" method="POST"
+                  onsubmit="return confirm('确定删除这篇文章？');" style="display:inline">
+              <button type="submit" class="link-danger">删除</button>
+            </form>
+          </span>
+        </div>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

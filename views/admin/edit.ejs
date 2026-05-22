@@ -1,0 +1,57 @@
+<%- include('../partials/header') %>
+
+<section class="admin-wrap">
+  <div class="container">
+    <header class="admin-head">
+      <div>
+        <div class="admin-issue">EDITOR</div>
+        <h1 class="admin-title serif"><%= post ? '编辑文章' : '新建文章' %></h1>
+      </div>
+      <a href="/admin" class="btn btn-ghost">← 返回</a>
+    </header>
+
+    <form class="post-form"
+          action="<%= post ? `/admin/posts/${post.id}?_method=PUT` : '/admin/posts' %>"
+          method="POST">
+      <label class="form-label">
+        <span>标题</span>
+        <input type="text" name="title" required
+               value="<%= post ? post.title : '' %>"
+               placeholder="一个像样的标题">
+      </label>
+
+      <div class="form-row">
+        <label class="form-label">
+          <span>分类</span>
+          <input type="text" name="category"
+                 value="<%= post ? post.category : '随笔' %>"
+                 placeholder="技术 / 生活 / 随笔">
+        </label>
+        <label class="form-label">
+          <span>封面表情</span>
+          <input type="text" name="cover_emoji" maxlength="4"
+                 value="<%= post ? post.cover_emoji : '📝' %>">
+        </label>
+      </div>
+
+      <label class="form-label">
+        <span>摘要</span>
+        <textarea name="excerpt" rows="2"
+                  placeholder="一两句话概括这篇文章"><%= post ? post.excerpt : '' %></textarea>
+      </label>
+
+      <label class="form-label">
+        <span>正文（支持 Markdown）</span>
+        <textarea name="content" rows="20" required
+                  placeholder="# 标题&#10;&#10;在这里开始写..."><%= post ? post.content : '' %></textarea>
+      </label>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary"><%= post ? '保存修改' : '发布文章' %></button>
+        <a href="/admin" class="btn btn-ghost">取消</a>
+      </div>
+    </form>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

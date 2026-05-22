@@ -1,0 +1,17 @@
+<%- include('../partials/header') %>
+
+<section class="admin-login">
+  <div class="login-card">
+    <div class="login-mark serif">Kavin</div>
+    <h1 class="login-title">编辑部入口</h1>
+    <p class="login-sub">登录后可发布、编辑文章</p>
+    <form action="/admin/login" method="POST" class="login-form">
+      <input type="text" name="username" placeholder="账号" required autofocus>
+      <input type="password" name="password" placeholder="密码" required>
+      <button type="submit" class="btn btn-primary">登录</button>
+    </form>
+    <p class="login-hint">默认账号：admin / kavin123456</p>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

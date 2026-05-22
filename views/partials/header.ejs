@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= typeof pageTitle !== 'undefined' ? pageTitle + ' · ' + siteName : siteName %></title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;700&family=Noto+Serif+SC:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="logo">
+        <span class="logo-mark">Kavin</span>
+        <span class="logo-sub">MAGAZINE</span>
+      </a>
+      <nav class="site-nav">
+        <a href="/" class="<%= currentPath === '/' ? 'active' : '' %>">首页</a>
+        <a href="/posts" class="<%= currentPath.startsWith('/posts') ? 'active' : '' %>">文章</a>
+        <a href="/projects" class="<%= currentPath.startsWith('/projects') ? 'active' : '' %>">项目</a>
+        <a href="/about" class="<%= currentPath === '/about' ? 'active' : '' %>">关于</a>
+        <% if (user) { %>
+          <a href="/admin" class="nav-admin">控制台</a>
+        <% } %>
+      </nav>
+    </div>
+  </header>
+
+  <% if (flash.success && flash.success.length) { %>
+    <div class="flash flash-success"><%= flash.success[0] %></div>
+  <% } %>
+  <% if (flash.error && flash.error.length) { %>
+    <div class="flash flash-error"><%= flash.error[0] %></div>
+  <% } %>

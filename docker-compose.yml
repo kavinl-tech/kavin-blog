@@ -1,0 +1,23 @@
+services:
+  blog:
+    build: .
+    image: kavin-blog:latest
+    container_name: kavin-blog
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - DB_DIR=/app/data
+      - TZ=Asia/Shanghai
+    volumes:
+      # 数据持久化：宿主机 ./data 映射到容器内 /app/data
+      # 即使容器重建，文章和留言也不会丢
+      - ./data:/app/data
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://localhost:3000', r => process.exit(r.statusCode === 200 ? 0 : 1)).on('error', () => process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s

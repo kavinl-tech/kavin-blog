@@ -1,0 +1,144 @@
+<%- include('partials/header') %>
+
+<!-- Hero 区：杂志大字标题 -->
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-text">
+      <div class="hero-issue">ISSUE Nº 01 · 2026 春夏刊</div>
+      <h1 class="hero-title">
+        <span class="serif">Live</span>
+        <span class="serif italic">With</span>
+        <span class="serif">Kindness.</span>
+      </h1>
+      <p class="hero-sub">
+        我是 Kavin，把日常的思考、读过的书、写过的代码<br>
+        装进这本属于自己的小杂志里。
+      </p>
+      <div class="hero-meta">
+        <span>📍 中国</span>
+        <span>·</span>
+        <span>👨‍💻 研究生 / 码字爱好者</span>
+        <span>·</span>
+        <span>✉️ <a href="/about">说点什么</a></span>
+      </div>
+      <div class="hero-actions">
+        <a href="/posts" class="btn btn-primary">翻阅文章 →</a>
+        <a href="/about" class="btn btn-ghost">认识 Kavin</a>
+      </div>
+    </div>
+    <div class="hero-portrait">
+      <div class="portrait-frame">
+        <div class="portrait-mark">Kavin</div>
+        <div class="portrait-decoration">
+          <div class="dot dot-1"></div>
+          <div class="dot dot-2"></div>
+          <div class="dot dot-3"></div>
+        </div>
+      </div>
+      <div class="portrait-caption">
+        — 编辑 / 作者 / 摄影师 / 仅此一人
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 分隔条 -->
+<div class="ribbon">
+  <div class="container">
+    <span class="ribbon-text">本期专栏</span>
+    <span class="ribbon-sep">·</span>
+    <span class="ribbon-text">FEATURED</span>
+    <span class="ribbon-sep">·</span>
+    <span class="ribbon-text">2026 / 05 / 22</span>
+  </div>
+</div>
+
+<!-- 特色文章 -->
+<% if (featured) { %>
+<section class="featured-section">
+  <div class="container">
+    <div class="featured-card">
+      <div class="featured-cover">
+        <span class="featured-emoji"><%= featured.cover_emoji %></span>
+      </div>
+      <div class="featured-content">
+        <div class="article-tag"><%= featured.category %> · 头版</div>
+        <h2 class="featured-title">
+          <a href="/posts/<%= featured.slug %>"><%= featured.title %></a>
+        </h2>
+        <p class="featured-excerpt"><%= featured.excerpt %></p>
+        <div class="article-meta">
+          <span><%= new Date(featured.created_at).toLocaleDateString('zh-CN') %></span>
+          <span>·</span>
+          <span><%= featured.views %> 次阅读</span>
+        </div>
+        <a href="/posts/<%= featured.slug %>" class="read-more">阅读全文 →</a>
+      </div>
+    </div>
+  </div>
+</section>
+<% } %>
+
+<!-- 最新文章网格 -->
+<section class="posts-section">
+  <div class="container">
+    <header class="section-header">
+      <h2 class="section-title">最新文章</h2>
+      <a href="/posts" class="section-more">全部文章 →</a>
+    </header>
+    <div class="posts-grid">
+      <% recentPosts.forEach(p => { %>
+        <article class="post-card">
+          <div class="post-card-cover"><%= p.cover_emoji %></div>
+          <div class="post-card-body">
+            <div class="article-tag"><%= p.category %></div>
+            <h3 class="post-card-title">
+              <a href="/posts/<%= p.slug %>"><%= p.title %></a>
+            </h3>
+            <p class="post-card-excerpt"><%= p.excerpt %></p>
+            <div class="article-meta">
+              <span><%= new Date(p.created_at).toLocaleDateString('zh-CN') %></span>
+              <span>·</span>
+              <span><%= p.views %> 阅读</span>
+            </div>
+          </div>
+        </article>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<!-- 项目展示 -->
+<section class="projects-section">
+  <div class="container">
+    <header class="section-header">
+      <h2 class="section-title">在做的事</h2>
+      <a href="/projects" class="section-more">全部项目 →</a>
+    </header>
+    <div class="projects-grid">
+      <% projects.forEach(proj => { %>
+        <a href="<%= proj.link || '#' %>" class="project-card">
+          <div class="project-emoji"><%= proj.emoji %></div>
+          <h3 class="project-name"><%= proj.name %></h3>
+          <p class="project-desc"><%= proj.description %></p>
+          <div class="project-tech"><%= proj.tech_stack %></div>
+        </a>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<!-- 关于 / 联系号召 -->
+<section class="cta-section">
+  <div class="container">
+    <div class="cta-card">
+      <div class="cta-quote">
+        "Less words, wiser moves, kinder heart."
+      </div>
+      <p class="cta-text">想聊点什么、合作、或者只是打个招呼？我都很欢迎。</p>
+      <a href="/about" class="btn btn-primary">去留言板</a>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

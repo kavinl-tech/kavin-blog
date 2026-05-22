@@ -1,0 +1,39 @@
+# 依赖
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# 数据库本地文件（运行时生成，不入库）
+db/blog.db
+db/blog.db-journal
+db/blog.db-wal
+db/blog.db-shm
+data/blog.db
+data/blog.db-journal
+data/blog.db-wal
+data/blog.db-shm
+data/
+
+# 环境变量
+.env
+.env.local
+.env.*.local
+
+# 编辑器与系统垃圾
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# 日志
+*.log
+logs/
+
+# 构建产物
+dist/
+build/
+coverage/

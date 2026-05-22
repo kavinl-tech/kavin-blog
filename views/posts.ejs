@@ -1,0 +1,47 @@
+<%- include('partials/header') %>
+
+<section class="page-hero">
+  <div class="container">
+    <div class="page-issue">EVERY ISSUE</div>
+    <h1 class="page-title serif">所有文章</h1>
+    <p class="page-sub">把日子写成铅字，留下来的就是杂志</p>
+  </div>
+</section>
+
+<section class="posts-section">
+  <div class="container">
+    <div class="filter-bar">
+      <a href="/posts" class="filter-chip <%= !currentCategory ? 'active' : '' %>">全部</a>
+      <% categories.forEach(c => { %>
+        <a href="/posts?category=<%= encodeURIComponent(c) %>"
+           class="filter-chip <%= currentCategory === c ? 'active' : '' %>"><%= c %></a>
+      <% }) %>
+    </div>
+
+    <% if (posts.length === 0) { %>
+      <div class="empty-state">还没有文章，去后台发一篇吧。</div>
+    <% } else { %>
+      <div class="posts-grid">
+        <% posts.forEach(p => { %>
+          <article class="post-card">
+            <div class="post-card-cover"><%= p.cover_emoji %></div>
+            <div class="post-card-body">
+              <div class="article-tag"><%= p.category %></div>
+              <h3 class="post-card-title">
+                <a href="/posts/<%= p.slug %>"><%= p.title %></a>
+              </h3>
+              <p class="post-card-excerpt"><%= p.excerpt %></p>
+              <div class="article-meta">
+                <span><%= new Date(p.created_at).toLocaleDateString('zh-CN') %></span>
+                <span>·</span>
+                <span><%= p.views %> 阅读</span>
+              </div>
+            </div>
+          </article>
+        <% }) %>
+      </div>
+    <% } %>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

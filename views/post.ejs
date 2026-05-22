@@ -1,0 +1,47 @@
+<%- include('partials/header') %>
+
+<article class="article-page">
+  <header class="article-header">
+    <div class="container article-header-inner">
+      <div class="article-issue">Kavin MAGAZINE · <%= post.category %></div>
+      <h1 class="article-title serif"><%= post.title %></h1>
+      <p class="article-deck"><%= post.excerpt %></p>
+      <div class="article-byline">
+        <span class="byline-author">作者 · Kavin</span>
+        <span class="byline-sep">|</span>
+        <span><%= new Date(post.created_at).toLocaleDateString('zh-CN', { year:'numeric', month:'long', day:'numeric' }) %></span>
+        <span class="byline-sep">|</span>
+        <span><%= post.views %> 次阅读</span>
+      </div>
+      <div class="article-cover-emoji"><%= post.cover_emoji %></div>
+    </div>
+  </header>
+
+  <div class="container article-body-wrap">
+    <div class="article-body markdown-body">
+      <%- post.html %>
+    </div>
+
+    <div class="article-end">
+      <div class="end-mark">— Kavin —</div>
+      <div class="end-quote">Live With Kindness.</div>
+    </div>
+
+    <nav class="article-nav">
+      <% if (prev) { %>
+        <a href="/posts/<%= prev.slug %>" class="article-nav-item prev">
+          <span class="nav-label">← 上一篇</span>
+          <span class="nav-title"><%= prev.title %></span>
+        </a>
+      <% } else { %><span></span><% } %>
+      <% if (next) { %>
+        <a href="/posts/<%= next.slug %>" class="article-nav-item next">
+          <span class="nav-label">下一篇 →</span>
+          <span class="nav-title"><%= next.title %></span>
+        </a>
+      <% } %>
+    </nav>
+  </div>
+</article>
+
+<%- include('partials/footer') %>

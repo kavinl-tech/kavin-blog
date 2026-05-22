@@ -1,0 +1,93 @@
+<%- include('partials/header') %>
+
+<section class="page-hero">
+  <div class="container">
+    <div class="page-issue">ABOUT THE EDITOR</div>
+    <h1 class="page-title serif">关于 Kavin</h1>
+    <p class="page-sub">Live With Kindness — 三个词，一种态度</p>
+  </div>
+</section>
+
+<section class="about-section">
+  <div class="container about-grid">
+    <article class="about-bio markdown-body">
+      <h2>嗨，我是 Kavin</h2>
+      <p>这是我用代码搭起来的小杂志。在这里，我写写程序、读读书、记录琐碎的日常。</p>
+
+      <h3>我感兴趣的事</h3>
+      <ul>
+        <li>分布式系统与调度算法</li>
+        <li>Web 全栈开发</li>
+        <li>读书与写作</li>
+        <li>跑步与摄影</li>
+      </ul>
+
+      <h3>三个词的解读</h3>
+      <p><strong>L</strong>ive — 认真生活，不糊弄每一个当下<br>
+      <strong>W</strong>ith — 与世界、与人、与自己温柔相处<br>
+      <strong>K</strong>indness — 善意是最长久的力量</p>
+
+      <h3>联系我</h3>
+      <p>📮 邮箱：<a href="mailto:kavin@example.com">kavin@example.com</a><br>
+      🐙 GitHub：<a href="#">github.com/Kavin</a><br>
+      💬 留言板：往下翻一翻就到了</p>
+    </article>
+
+    <aside class="about-side">
+      <div class="side-card">
+        <div class="side-card-title">现在</div>
+        <div class="side-card-body">
+          <p>📍 在某个安静的城市</p>
+          <p>📚 在读《思考，快与慢》</p>
+          <p>🎧 在听 Lo-Fi 播放列表</p>
+          <p>🏃 每周跑 20 公里</p>
+        </div>
+      </div>
+      <div class="side-card">
+        <div class="side-card-title">本月座右铭</div>
+        <div class="side-quote">
+          "Less words,<br>
+          Wiser moves,<br>
+          Kinder heart."
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- 留言板 -->
+<section class="message-section">
+  <div class="container">
+    <header class="section-header">
+      <h2 class="section-title">读者来信</h2>
+      <span class="section-more"><%= messages.length %> 条留言</span>
+    </header>
+
+    <form class="message-form" action="/messages" method="POST">
+      <div class="form-row">
+        <input type="text" name="name" placeholder="你的昵称 *" required>
+        <input type="email" name="email" placeholder="邮箱（可选）">
+      </div>
+      <textarea name="content" placeholder="留下你想说的话…" rows="4" required></textarea>
+      <button type="submit" class="btn btn-primary">寄出留言</button>
+    </form>
+
+    <% if (messages.length === 0) { %>
+      <div class="empty-state">来当第一个留言的人吧。</div>
+    <% } else { %>
+      <div class="messages-list">
+        <% messages.forEach(m => { %>
+          <div class="message-item">
+            <div class="message-head">
+              <span class="message-name"><%= m.name %></span>
+              <span class="message-time"><%= new Date(m.created_at).toLocaleString('zh-CN') %></span>
+            </div>
+            <div class="message-body"><%= m.content %></div>
+          </div>
+        <% }) %>
+      </div>
+    <% } %>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,38 @@
+<%- include('../partials/header') %>
+
+<section class="admin-wrap">
+  <div class="container">
+    <header class="admin-head">
+      <div>
+        <div class="admin-issue">MAILBOX</div>
+        <h1 class="admin-title serif">读者来信</h1>
+      </div>
+      <a href="/admin" class="btn btn-ghost">← 返回控制台</a>
+    </header>
+
+    <% if (messages.length === 0) { %>
+      <div class="empty-state">还没有收到留言。</div>
+    <% } else { %>
+      <div class="messages-list">
+        <% messages.forEach(m => { %>
+          <div class="message-item">
+            <div class="message-head">
+              <span class="message-name"><%= m.name %></span>
+              <% if (m.email) { %>
+                <span class="message-email">&lt;<%= m.email %>&gt;</span>
+              <% } %>
+              <span class="message-time"><%= new Date(m.created_at).toLocaleString('zh-CN') %></span>
+              <form action="/admin/messages/<%= m.id %>?_method=DELETE" method="POST"
+                    onsubmit="return confirm('删除这条留言？');" style="margin-left:auto">
+                <button type="submit" class="link-danger">删除</button>
+              </form>
+            </div>
+            <div class="message-body"><%= m.content %></div>
+          </div>
+        <% }) %>
+      </div>
+    <% } %>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>
